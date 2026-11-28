@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -50,9 +51,9 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
-        <div className="container mx-auto flex h-24 items-center justify-between px-6">
+        <div className="container mx-auto flex h-20 items-center justify-between px-6">
           <div className="flex items-center">
-            <div className="relative h-20 w-56">
+            <div className="relative h-16 w-48">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
@@ -73,7 +74,9 @@ export default function PortfolioPage() {
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <Github className="h-6 w-6" />
+              <div className="p-2 rounded-full hover:bg-zinc-900">
+                <Github className="h-5 w-5" />
+              </div>
             </motion.a>
             <motion.a 
               href="https://linkedin.com" 
@@ -83,7 +86,9 @@ export default function PortfolioPage() {
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <Linkedin className="h-6 w-6" />
+              <div className="p-2 rounded-full hover:bg-zinc-900">
+                <Linkedin className="h-5 w-5" />
+              </div>
             </motion.a>
           </div>
         </div>
@@ -91,7 +96,7 @@ export default function PortfolioPage() {
 
       <main className="container mx-auto px-6">
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen">
-          <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-64">
+          <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-48">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
               style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
@@ -110,7 +115,7 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="w-full lg:w-4/5 space-y-6 -mt-[32rem]">
+          <div className="w-full lg:w-4/5 space-y-6 -mt-48">
             <div className="space-y-2">
               <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
                 Universidad Nacional Experimental de las Telecomunicaciones e Informática
@@ -126,23 +131,25 @@ export default function PortfolioPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 backdrop-blur-md flex items-start gap-4">
-                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
-                  <Cpu className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-zinc-200">Proyecto Final</h4>
-                  <p className="text-xs text-zinc-500 italic">Arquitectura y Diseño</p>
-                </div>
+              <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
+                <Image 
+                  src={PlaceHolderImages[3].imageUrl} 
+                  alt="Hardware" 
+                  fill 
+                  className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                  data-ai-hint={PlaceHolderImages[3].imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>
-              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 backdrop-blur-md flex items-start gap-4">
-                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
-                  <BookOpen className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-zinc-200">Investigación</h4>
-                  <p className="text-xs text-zinc-500 italic">Sistemas Operativos</p>
-                </div>
+              <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
+                <Image 
+                  src={PlaceHolderImages[4].imageUrl} 
+                  alt="Systems" 
+                  fill 
+                  className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                  data-ai-hint={PlaceHolderImages[4].imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>
             </div>
           </div>

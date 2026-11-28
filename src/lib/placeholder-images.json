@@ -17,6 +17,18 @@
       "description": "Visualizador de Algoritmos",
       "imageUrl": "https://picsum.photos/seed/portfolio3/600/400",
       "imageHint": "online shop"
+    },
+    {
+      "id": "arch1",
+      "description": "Arquitectura de Computador - Hardware",
+      "imageUrl": "https://picsum.photos/seed/hardware/600/400",
+      "imageHint": "computer hardware"
+    },
+    {
+      "id": "arch2",
+      "description": "Arquitectura de Computador - Sistemas",
+      "imageUrl": "https://picsum.photos/seed/systems/600/400",
+      "imageHint": "server motherboard"
     }
   ]
 }

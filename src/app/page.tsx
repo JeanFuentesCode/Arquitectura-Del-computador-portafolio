@@ -130,7 +130,7 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-xl">
               <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
                 <Image 
                   src={PlaceHolderImages[3].imageUrl} 

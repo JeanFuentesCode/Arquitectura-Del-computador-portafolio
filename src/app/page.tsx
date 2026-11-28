@@ -1,11 +1,10 @@
-
 'use client';
 
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, Mail, ExternalLink, Code2, Terminal, User, Briefcase } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -41,16 +40,14 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <span className="text-xl font-bold tracking-tight text-primary">MiPortafolio</span>
-          <div className="hidden space-x-6 md:flex">
-            <a href="#proyectos" className="text-sm font-medium hover:text-primary transition-colors">Proyectos</a>
-            <a href="#habilidades" className="text-sm font-medium hover:text-primary transition-colors">Habilidades</a>
-            <a href="#sobre-mi" className="text-sm font-medium hover:text-primary transition-colors">Sobre Mí</a>
+      {/* Navbar simplificada */}
+      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
+        <div className="container mx-auto flex h-16 items-center justify-center px-4">
+          <div className="flex space-x-8">
+            <a href="#proyectos" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Proyectos</a>
+            <a href="#habilidades" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Habilidades</a>
+            <a href="#sobre-mi" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Sobre Mí</a>
           </div>
-          <Button variant="default" size="sm">Contáctame</Button>
         </div>
       </nav>
 
@@ -58,7 +55,7 @@ export default function PortfolioPage() {
         {/* Hero Section */}
         <section className="flex flex-col items-center justify-center space-y-8 py-20 text-center md:py-32">
           <div className="space-y-4">
-            <Badge variant="outline" className="px-4 py-1 text-sm font-medium">Estudiante de Ingeniería de Software</Badge>
+            <Badge variant="outline" className="px-4 py-1 text-sm font-medium border-primary/50 text-primary">Estudiante de Ingeniería de Software</Badge>
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
               Hola, soy <span className="text-primary">Tu Nombre</span>
             </h1>
@@ -68,15 +65,15 @@ export default function PortfolioPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button size="lg" className="h-12 px-8">Ver Proyectos</Button>
+            <Button size="lg" className="h-12 px-8 font-semibold">Ver Proyectos</Button>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="icon" className="rounded-full">
+              <Button variant="outline" size="icon" className="rounded-full border-border/60">
                 <Github className="h-5 w-5" />
               </Button>
-              <Button variant="outline" size="icon" className="rounded-full">
+              <Button variant="outline" size="icon" className="rounded-full border-border/60">
                 <Linkedin className="h-5 w-5" />
               </Button>
-              <Button variant="outline" size="icon" className="rounded-full">
+              <Button variant="outline" size="icon" className="rounded-full border-border/60">
                 <Mail className="h-5 w-5" />
               </Button>
             </div>
@@ -91,7 +88,7 @@ export default function PortfolioPage() {
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
-              <Card key={index} className="overflow-hidden border-border/40 transition-all hover:shadow-xl">
+              <Card key={index} className="overflow-hidden border-border/40 bg-card/50 transition-all hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                 <div className="relative aspect-video w-full overflow-hidden">
                   <Image 
                     src={project.image} 
@@ -102,18 +99,18 @@ export default function PortfolioPage() {
                   />
                 </div>
                 <CardHeader>
-                  <CardTitle>{project.title}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
+                  <CardTitle className="text-xl">{project.title}</CardTitle>
+                  <CardDescription className="line-clamp-2">{project.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((t) => (
-                      <Badge key={t} variant="secondary">{t}</Badge>
+                      <Badge key={t} variant="secondary" className="bg-secondary/50 text-xs">{t}</Badge>
                     ))}
                   </div>
                 </CardContent>
-                <CardFooter className="border-t pt-4">
-                  <Button variant="ghost" className="w-full gap-2">
+                <CardFooter className="border-t border-border/40 pt-4">
+                  <Button variant="ghost" className="w-full gap-2 hover:bg-primary/10 hover:text-primary">
                     Ver Código <ExternalLink className="h-4 w-4" />
                   </Button>
                 </CardFooter>
@@ -124,12 +121,12 @@ export default function PortfolioPage() {
 
         {/* Habilidades */}
         <section id="habilidades" className="py-16">
-          <Card className="bg-primary/5 border-none shadow-none">
+          <Card className="bg-primary/5 border-border/20 shadow-none">
             <CardContent className="flex flex-col items-center justify-center p-12 text-center">
               <h2 className="mb-8 text-3xl font-bold tracking-tight">Habilidades Técnicas</h2>
               <div className="flex flex-wrap justify-center gap-4 max-w-3xl">
                 {skills.map((skill) => (
-                  <Badge key={skill} className="bg-background text-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 text-md transition-all shadow-sm">
+                  <Badge key={skill} className="bg-background border-border/60 text-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 text-md transition-all shadow-sm">
                     {skill}
                   </Badge>
                 ))}
@@ -138,7 +135,7 @@ export default function PortfolioPage() {
           </Card>
         </section>
 
-        {/* Sobre Mi / Footer minimalista */}
+        {/* Sobre Mi / Footer */}
         <section id="sobre-mi" className="py-16 text-center">
           <div className="mx-auto max-w-2xl space-y-6">
             <h2 className="text-3xl font-bold tracking-tight">Sobre Mí</h2>
@@ -147,11 +144,11 @@ export default function PortfolioPage() {
               y siempre estoy buscando aprender nuevas tecnologías. Mi objetivo es convertirme en un 
               desarrollador Full Stack de alto impacto.
             </p>
-            <Separator className="my-8" />
+            <div className="h-[1px] w-full bg-border/40 my-8" />
             <div className="flex flex-col items-center gap-4 text-sm text-muted-foreground">
               <p>© 2024 Tu Nombre - Diseñado con React y Shadcn UI</p>
               <p className="flex items-center gap-2">
-                Hecho con <span className="text-destructive">❤️</span> para la universidad
+                Hecho con <span className="text-primary">⚡</span> para la universidad
               </p>
             </div>
           </div>
@@ -159,8 +156,4 @@ export default function PortfolioPage() {
       </main>
     </div>
   );
-}
-
-function Separator({ className }: { className?: string }) {
-  return <div className={`h-[1px] w-full bg-border ${className}`} />;
 }

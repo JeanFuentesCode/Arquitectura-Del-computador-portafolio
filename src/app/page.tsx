@@ -54,7 +54,7 @@ export default function PortfolioPage() {
         <div className="container mx-auto flex h-24 items-center justify-between px-6">
           <div className="flex items-center">
             {/* Logo UNETI Grande */}
-            <div className="relative h-16 w-48">
+            <div className="relative h-20 w-60">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 

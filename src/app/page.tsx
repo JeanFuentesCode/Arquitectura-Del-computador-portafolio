@@ -78,7 +78,7 @@ export default function PortfolioPage() {
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <github className="h-6 w-6" />
+              <Github className="h-6 w-6" />
             </motion.a>
             <motion.a 
               href="https://linkedin.com" 
@@ -88,7 +88,7 @@ export default function PortfolioPage() {
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <linkedin className="h-6 w-6" />
+              <Linkedin className="h-6 w-6" />
             </motion.a>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex items-start gap-4">
                 <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-primary">
-                  <MapPin className="h-5 w-5" />
+                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
                   <h4 className="font-bold text-zinc-200">Ubicación</h4>

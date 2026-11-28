@@ -116,8 +116,8 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Información de la Universidad (Subida significativamente con margen negativo para llegar al recuadro) */}
-          <div className="w-full lg:w-3/5 space-y-6 -mt-64">
+          {/* Información de la Universidad - Subido significativamente */}
+          <div className="w-full lg:w-3/5 space-y-6 -mt-96">
             <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
               <span className="block">Universidad Nacional Experimental</span>
               <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>

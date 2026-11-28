@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2 } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2, Cpu, BookOpen } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -110,13 +110,41 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="w-full lg:w-4/5 space-y-2 -mt-[32rem]">
-            <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
-              Universidad Nacional Experimental de las Telecomunicaciones e Informática
-            </h2>
-            <p className="text-lg text-zinc-400 font-medium">
-              Unidad: Arquitectura del Computador Seccion 13B
-            </p>
+          <div className="w-full lg:w-4/5 space-y-6 -mt-[32rem]">
+            <div className="space-y-2">
+              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
+                Universidad Nacional Experimental de las Telecomunicaciones e Informática
+              </h2>
+              <div className="space-y-0.5">
+                <p className="text-lg text-zinc-400 font-medium">
+                  Unidad: Arquitectura del Computador
+                </p>
+                <p className="text-lg text-zinc-500 font-medium">
+                  Sección 13B
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 backdrop-blur-md flex items-start gap-4">
+                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
+                  <Cpu className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-zinc-200">Proyecto Final</h4>
+                  <p className="text-xs text-zinc-500 italic">Arquitectura y Diseño</p>
+                </div>
+              </div>
+              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 backdrop-blur-md flex items-start gap-4">
+                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
+                  <BookOpen className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-zinc-200">Investigación</h4>
+                  <p className="text-xs text-zinc-500 italic">Sistemas Operativos</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

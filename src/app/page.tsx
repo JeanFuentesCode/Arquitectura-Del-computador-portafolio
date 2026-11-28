@@ -110,10 +110,13 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="w-full lg:w-4/5 space-y-6 -mt-[32rem]">
+          <div className="w-full lg:w-4/5 space-y-2 -mt-[32rem]">
             <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
               Universidad Nacional Experimental de las Telecomunicaciones e Informática
             </h2>
+            <p className="text-lg text-zinc-400 font-medium">
+              Unidad: Arquitectura del Computador Seccion 13B
+            </p>
           </div>
         </section>
 

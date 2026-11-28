@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project1",
+      "description": "Sistema de Gestión Académica",
+      "imageUrl": "https://picsum.photos/seed/portfolio1/600/400",
+      "imageHint": "dashboard analytics"
+    },
+    {
+      "id": "project2",
+      "description": "App de Delivery Sostenible",
+      "imageUrl": "https://picsum.photos/seed/portfolio2/600/400",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "project3",
+      "description": "Visualizador de Algoritmos",
+      "imageUrl": "https://picsum.photos/seed/portfolio3/600/400",
+      "imageHint": "online shop"
+    }
+  ]
 }

@@ -54,7 +54,7 @@ export default function PortfolioPage() {
         <div className="container mx-auto flex h-24 items-center justify-between px-6">
           <div className="flex items-center">
             {/* Logo UNETI Grande */}
-            <div className="relative h-20 w-60">
+            <div className="relative h-24 w-64">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
@@ -95,7 +95,7 @@ export default function PortfolioPage() {
         {/* SECCIÓN 1: UNIVERSIDAD */}
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-[70vh]">
           {/* Tarjeta Espejo UNETI (Estática) */}
-          <div className="w-full max-w-sm lg:w-1/2 flex justify-center">
+          <div className="w-full max-w-sm lg:w-2/5 flex justify-center">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-4"
               style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
@@ -115,10 +115,10 @@ export default function PortfolioPage() {
           </div>
 
           {/* Información de la Universidad */}
-          <div className="w-full lg:w-1/2 space-y-6">
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-tight">
-              Universidad Nacional Experimental <br className="hidden md:block" />
-              de las <span className="text-primary">Telecomunicaciones</span> e Informática
+          <div className="w-full lg:w-3/5 space-y-6">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-zinc-100 leading-tight">
+              <span className="block">Universidad Nacional Experimental</span>
+              <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>
             </h2>
           </div>
         </section>

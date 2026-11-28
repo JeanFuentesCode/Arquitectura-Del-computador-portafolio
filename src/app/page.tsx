@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { motion } from 'framer-motion';
 
 export default function PortfolioPage() {
   const projects = [
@@ -39,28 +40,57 @@ export default function PortfolioPage() {
     "Node.js", "Firebase", "Git", "Java", "Python"
   ];
 
+  const socialIconVariants = {
+    hover: {
+      scale: 1.2,
+      rotateY: 15,
+      rotateX: -15,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 10
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
       {/* Navbar Minimalista */}
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
-        <div className="container mx-auto flex h-16 items-center justify-end px-6">
-          <div className="flex items-center gap-5">
-            <a 
+        <div className="container mx-auto flex h-16 items-center justify-between px-6">
+          {/* Identidad en la izquierda */}
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden">
+               {/* Aquí irá tu imagen en el futuro */}
+               <span className="text-[10px] text-zinc-600">PHOTO</span>
+            </div>
+            <span className="text-lg font-bold tracking-tight text-zinc-100">
+              Portafolio <span className="text-primary">Jean Fuentes</span>
+            </span>
+          </div>
+
+          {/* Iconos Sociales en la derecha */}
+          <div className="flex items-center gap-6">
+            <motion.a 
               href="https://github.com" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-muted-foreground hover:text-white transition-colors"
+              className="text-zinc-400 hover:text-white transition-colors"
+              variants={socialIconVariants}
+              whileHover="hover"
             >
-              <Github className="h-5 w-5" />
-            </a>
-            <a 
+              <Github className="h-6 w-6" />
+            </motion.a>
+            <motion.a 
               href="https://linkedin.com" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-muted-foreground hover:text-white transition-colors"
+              className="text-zinc-400 hover:text-white transition-colors"
+              variants={socialIconVariants}
+              whileHover="hover"
             >
-              <Linkedin className="h-5 w-5" />
-            </a>
+              <Linkedin className="h-6 w-6" />
+            </motion.a>
           </div>
         </div>
       </nav>
@@ -68,55 +98,58 @@ export default function PortfolioPage() {
       <main className="container mx-auto px-4 py-12">
         {/* Hero Section */}
         <section className="flex flex-col items-center justify-center space-y-8 py-20 text-center md:py-32">
-          <div className="space-y-4">
-            <Badge variant="outline" className="px-4 py-1 text-sm font-medium border-primary/50 text-primary">Estudiante de Ingeniería de Software</Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-              Hola, soy <span className="text-primary">Tu Nombre</span>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="space-y-6"
+          >
+            <Badge variant="outline" className="px-4 py-1 text-sm font-medium border-primary/30 text-primary bg-primary/5">
+              Ingeniería de Software
+            </Badge>
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+              Diseño <span className="text-primary">&</span> Código
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground sm:text-xl">
-              Apasionado por crear soluciones digitales innovadoras y eficientes. 
-              Enfocado en el desarrollo web moderno y la experiencia de usuario.
+            <p className="mx-auto max-w-2xl text-lg text-zinc-400 sm:text-xl">
+              Bienvenido a mi espacio digital. Soy Jean Fuentes, estudiante enfocado en 
+              construir experiencias web de alto impacto y soluciones eficientes.
             </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button size="lg" className="h-12 px-8 font-semibold rounded-full">Ver Proyectos</Button>
-            <Button variant="outline" size="lg" className="h-12 px-8 font-semibold rounded-full border-border/60">
-              <Mail className="mr-2 h-5 w-5" /> Contactar
-            </Button>
-          </div>
+          </motion.div>
         </section>
 
         {/* Proyectos */}
         <section id="proyectos" className="space-y-12 py-16">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Proyectos Destacados</h2>
-            <p className="mt-4 text-muted-foreground">Una selección de mis trabajos universitarios y personales.</p>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-zinc-100">Proyectos Destacados</h2>
+            <div className="h-1 w-12 bg-primary mx-auto mt-4 rounded-full" />
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
-              <Card key={index} className="overflow-hidden border-border/40 bg-card/30 transition-all hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/5">
+              <Card key={index} className="overflow-hidden border-zinc-800 bg-zinc-900/40 transition-all hover:border-primary/50 hover:bg-zinc-900/60">
                 <div className="relative aspect-video w-full overflow-hidden">
                   <Image 
                     src={project.image} 
                     alt={project.title} 
                     fill 
-                    className="object-cover transition-transform hover:scale-105"
+                    className="object-cover transition-transform duration-500 hover:scale-110"
                     data-ai-hint={project.hint}
                   />
                 </div>
                 <CardHeader>
-                  <CardTitle className="text-xl">{project.title}</CardTitle>
-                  <CardDescription className="line-clamp-2">{project.description}</CardDescription>
+                  <CardTitle className="text-xl text-zinc-100">{project.title}</CardTitle>
+                  <CardDescription className="line-clamp-2 text-zinc-400">{project.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((t) => (
-                      <Badge key={t} variant="secondary" className="bg-secondary/30 text-[10px] uppercase tracking-wider">{t}</Badge>
+                      <Badge key={t} variant="secondary" className="bg-zinc-800 text-zinc-300 text-[10px] uppercase tracking-wider border-zinc-700">
+                        {t}
+                      </Badge>
                     ))}
                   </div>
                 </CardContent>
-                <CardFooter className="border-t border-border/20 pt-4">
-                  <Button variant="ghost" className="w-full gap-2 hover:bg-primary/10 hover:text-primary">
+                <CardFooter className="border-t border-zinc-800/50 pt-4">
+                  <Button variant="ghost" className="w-full gap-2 text-zinc-400 hover:bg-primary/10 hover:text-primary transition-all">
                     Ver Código <ExternalLink className="h-4 w-4" />
                   </Button>
                 </CardFooter>
@@ -127,11 +160,11 @@ export default function PortfolioPage() {
 
         {/* Habilidades */}
         <section id="habilidades" className="py-16">
-          <div className="flex flex-col items-center justify-center p-8 text-center bg-zinc-900/30 rounded-3xl border border-white/5">
-            <h2 className="mb-10 text-3xl font-bold tracking-tight">Habilidades Técnicas</h2>
-            <div className="flex flex-wrap justify-center gap-3 max-w-3xl">
+          <div className="flex flex-col items-center justify-center p-12 text-center bg-zinc-950 rounded-3xl border border-zinc-800">
+            <h2 className="mb-10 text-3xl font-bold tracking-tight text-zinc-100">Tecnologías</h2>
+            <div className="flex flex-wrap justify-center gap-4 max-w-3xl">
               {skills.map((skill) => (
-                <Badge key={skill} className="bg-black border-zinc-800 text-zinc-400 hover:border-primary hover:text-primary px-5 py-2 text-sm transition-all shadow-sm rounded-lg">
+                <Badge key={skill} className="bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-primary hover:text-primary px-6 py-3 text-sm transition-all rounded-xl cursor-default">
                   {skill}
                 </Badge>
               ))}
@@ -139,17 +172,14 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Sobre Mi / Footer */}
-        <footer className="py-20 text-center">
+        {/* Footer */}
+        <footer className="py-20 text-center border-t border-zinc-900">
           <div className="mx-auto max-w-2xl space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight">Sobre Mí</h2>
-            <p className="text-muted-foreground">
-              Actualmente curso el cuarto año de Ingeniería de Software. Me encanta participar en hackathons 
-              y siempre estoy buscando aprender nuevas tecnologías.
+            <p className="text-zinc-500 text-sm italic">
+              "La mejor forma de predecir el futuro es inventándolo."
             </p>
-            <div className="h-[1px] w-20 bg-primary/30 mx-auto my-10" />
-            <div className="flex flex-col items-center gap-4 text-xs text-muted-foreground/60">
-              <p>© {new Date().getFullYear()} Tu Nombre — Estudiante de Ingeniería</p>
+            <div className="flex flex-col items-center gap-2 text-xs text-zinc-600 uppercase tracking-widest">
+              <p>© {new Date().getFullYear()} Jean Fuentes — Hecho con Next.js & React</p>
             </div>
           </div>
         </footer>

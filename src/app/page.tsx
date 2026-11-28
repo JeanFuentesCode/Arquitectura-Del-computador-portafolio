@@ -5,7 +5,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2, Cpu, BookOpen } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -53,7 +53,7 @@ export default function PortfolioPage() {
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-20 items-center justify-between px-6">
           <div className="flex items-center">
-            <div className="relative h-16 w-48">
+            <div className="relative h-20 w-48">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
@@ -133,21 +133,21 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-xl">
               <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
                 <Image 
-                  src={PlaceHolderImages[3].imageUrl} 
-                  alt="Hardware" 
+                  src="/images/alan.webp" 
+                  alt="Alan Turing" 
                   fill 
+                  unoptimized
                   className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
-                  data-ai-hint={PlaceHolderImages[3].imageHint}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>
               <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
                 <Image 
-                  src={PlaceHolderImages[4].imageUrl} 
-                  alt="Systems" 
+                  src="/images/ada.jpg" 
+                  alt="Ada Lovelace" 
                   fill 
+                  unoptimized
                   className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
-                  data-ai-hint={PlaceHolderImages[4].imageHint}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>

@@ -57,18 +57,14 @@ export default function PortfolioPage() {
       {/* Navbar Minimalista */}
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-16 items-center justify-between px-6">
-          <div className="flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
+          <div className="flex items-center">
+            <div className="relative h-12 w-32">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
                 fill 
                 unoptimized
-                className="object-contain p-1"
-                onError={(e) => {
-                  const target = e.target as any;
-                  target.src = "https://picsum.photos/seed/uneti-logo/100/100";
-                }}
+                className="object-contain object-left"
               />
             </div>
           </div>
@@ -82,7 +78,7 @@ export default function PortfolioPage() {
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <Github className="h-6 w-6" />
+              <github className="h-6 w-6" />
             </motion.a>
             <motion.a 
               href="https://linkedin.com" 
@@ -92,7 +88,7 @@ export default function PortfolioPage() {
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <Linkedin className="h-6 w-6" />
+              <linkedin className="h-6 w-6" />
             </motion.a>
           </div>
         </div>
@@ -109,24 +105,14 @@ export default function PortfolioPage() {
               style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
-              <div className="z-10 flex flex-col items-center gap-6 p-4">
-                <div className="relative h-32 w-32">
-                   <Image 
-                    src="/images/uneti.png" 
-                    alt="UNETI Logo" 
-                    fill 
-                    unoptimized
-                    className="object-contain"
-                    onError={(e) => {
-                      const target = e.target as any;
-                      target.src = "https://picsum.photos/seed/uneti-hero/200/200";
-                    }}
-                  />
-                </div>
-                <div className="text-center space-y-2">
-                  <p className="text-primary font-bold tracking-widest text-sm uppercase">Alma Mater</p>
-                  <p className="text-zinc-100 text-lg font-bold">UNETI</p>
-                </div>
+              <div className="relative w-full h-full p-6">
+                 <Image 
+                  src="/images/uneti.png" 
+                  alt="UNETI Logo" 
+                  fill 
+                  unoptimized
+                  className="object-contain"
+                />
               </div>
               <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none" />
             </div>

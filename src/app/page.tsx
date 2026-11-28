@@ -219,15 +219,17 @@ export default function PortfolioPage() {
           <div className="w-full lg:w-1/2 space-y-6">
             <div className="space-y-4">
               <h3 className="text-primary font-bold tracking-widest text-xs uppercase">
-                Presentacion
+                Presentación
               </h3>
-              <div className="space-y-2">
-                <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100">
-                  Jean Fuentes
+              <div className="flex flex-col xl:flex-row gap-8 items-start">
+                <h2 className="text-6xl md:text-8xl font-black tracking-tighter text-zinc-100 leading-[0.85] shrink-0">
+                  Jean <br/> Fuentes
                 </h2>
-                <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
-                  Soy Jean Fuentes, estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
-                </p>
+                <div className="relative">
+                  <p className="text-lg text-zinc-400 leading-relaxed max-w-xl first-letter:text-6xl first-letter:font-black first-letter:text-white first-letter:mr-3 first-letter:float-left pt-2">
+                    estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -116,7 +116,7 @@ export default function PortfolioPage() {
 
           {/* Información de la Universidad */}
           <div className="w-full lg:w-3/5 space-y-6">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-zinc-100 leading-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tighter text-zinc-100 leading-tight">
               <span className="block">Universidad Nacional Experimental</span>
               <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>
             </h2>

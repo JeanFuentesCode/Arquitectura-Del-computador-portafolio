@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2 } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2, Mail, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -91,19 +91,42 @@ export default function PortfolioPage() {
         </div>
       </nav>
 
-      <main className="container mx-auto px-6 py-12">
-        {/* Hero Section con Tarjeta 3D */}
-        <section className="flex flex-col lg:flex-row items-center justify-between gap-12 py-16 md:py-24">
+      <main className="container mx-auto px-6">
+        
+        {/* SECCIÓN PRINCIPAL: HERO */}
+        <section className="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-6 pt-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white mb-4">
+              CREANDO EL <span className="text-primary">FUTURO</span> <br /> 
+              DEL SOFTWARE
+            </h1>
+            <p className="text-zinc-500 text-lg md:text-xl max-w-2xl mx-auto">
+              Bienvenido a mi espacio digital. Aquí encontrarás mis proyectos, 
+              habilidades y mi camino como ingeniero de software.
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 1 }}
+            className="animate-bounce pt-10"
+          >
+            <ChevronDown className="h-8 w-8 text-zinc-700" />
+          </motion.div>
+        </section>
+
+        {/* SECCIÓN SOBRE MÍ: TARJETA ESPEJO Y INFO */}
+        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 border-t border-zinc-900">
           
-          {/* Tarjeta Espejo Inclinada */}
-          <div className="perspective-1000 w-full max-w-sm lg:w-1/2 flex justify-center">
-            <motion.div
-              initial={{ opacity: 0, rotateY: -20, rotateX: 10 }}
-              animate={{ opacity: 1, rotateY: -15, rotateX: 5 }}
-              whileHover={{ rotateY: -5, rotateX: 0, scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 100, damping: 20 }}
+          {/* Tarjeta Espejo Estática */}
+          <div className="w-full max-w-sm lg:w-1/2 flex justify-center">
+            <div
               className="relative w-64 h-96 rounded-2xl border border-zinc-700 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center group"
-              style={{ transformStyle: 'preserve-3d' }}
+              style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
               <div className="z-10 flex flex-col items-center gap-4">
@@ -115,29 +138,24 @@ export default function PortfolioPage() {
                   <p className="text-zinc-400 text-xs italic">Ingeniería de Software</p>
                 </div>
               </div>
-              {/* Brillo dinámico */}
-              <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-gradient-to-r from-transparent via-white/5 to-transparent rotate-45 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-            </motion.div>
+              {/* Brillo estático sutil */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none" />
+            </div>
           </div>
 
-          {/* Información Sobre Mí */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="w-full lg:w-1/2 space-y-8"
-          >
+          {/* Información Detallada */}
+          <div className="w-full lg:w-1/2 space-y-8">
             <div className="space-y-4">
               <Badge variant="outline" className="border-primary/20 text-primary bg-primary/5 px-4 py-1">
                 Sobre mí
               </Badge>
-              <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-zinc-100">
-                Transformando ideas en <span className="text-primary">realidad digital.</span>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100">
+                Jean Fuentes
               </h2>
               <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
-                Soy Jean Fuentes, estudiante de Ingeniería de Software apasionado por el desarrollo web 
-                y la arquitectura de sistemas. Me enfoco en crear soluciones elegantes, escalables 
-                y con una experiencia de usuario excepcional.
+                Soy estudiante de Ingeniería de Software con un fuerte enfoque en el desarrollo web moderno. 
+                Me apasiona resolver problemas complejos mediante código limpio y eficiente, 
+                siempre buscando la mejor experiencia para el usuario final.
               </p>
             </div>
 
@@ -157,15 +175,15 @@ export default function PortfolioPage() {
                 </div>
                 <div>
                   <h4 className="font-bold text-zinc-200">Enfoque</h4>
-                  <p className="text-sm text-zinc-500 italic">Frontend & AI Integration</p>
+                  <p className="text-sm text-zinc-500 italic">Frontend & Fullstack</p>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </section>
 
         {/* Proyectos */}
-        <section id="proyectos" className="space-y-12 py-16">
+        <section id="proyectos" className="space-y-12 py-24 border-t border-zinc-900">
           <div className="text-left">
             <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Proyectos Destacados</h2>
             <div className="h-1 w-12 bg-primary mt-4 rounded-full" />
@@ -197,7 +215,7 @@ export default function PortfolioPage() {
                 </CardContent>
                 <CardFooter className="border-t border-zinc-800/50 pt-4">
                   <Button variant="ghost" className="w-full gap-2 text-zinc-400 hover:bg-primary/10 hover:text-primary transition-all">
-                    Ver Código <ExternalLink className="h-4 w-4" />
+                    Ver Detalles <ExternalLink className="h-4 w-4" />
                   </Button>
                 </CardFooter>
               </Card>
@@ -206,7 +224,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* Habilidades */}
-        <section id="habilidades" className="py-16">
+        <section id="habilidades" className="py-24 border-t border-zinc-900">
           <div className="flex flex-col items-center justify-center p-12 text-center bg-zinc-950 rounded-3xl border border-zinc-800">
             <h2 className="mb-10 text-3xl font-bold tracking-tight text-zinc-100">Tecnologías</h2>
             <div className="flex flex-wrap justify-center gap-4 max-w-3xl">
@@ -231,12 +249,6 @@ export default function PortfolioPage() {
           </div>
         </footer>
       </main>
-
-      <style jsx global>{`
-        .perspective-1000 {
-          perspective: 1000px;
-        }
-      `}</style>
     </div>
   );
 }

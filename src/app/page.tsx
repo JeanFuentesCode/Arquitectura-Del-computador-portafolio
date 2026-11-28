@@ -48,9 +48,9 @@ export default function PortfolioPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
+    <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
       {/* Navbar Minimalista */}
-      <nav className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-24 items-center justify-between px-6">
           <div className="flex items-center">
             {/* Logo UNETI Grande */}
@@ -93,11 +93,11 @@ export default function PortfolioPage() {
       <main className="container mx-auto px-6">
         
         {/* SECCIÓN 1: UNIVERSIDAD */}
-        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-[70vh]">
+        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 pt-12 pb-24 min-h-[50vh]">
           {/* Tarjeta Espejo UNETI (Estática) */}
           <div className="w-full max-w-sm lg:w-2/5 flex justify-center">
             <div
-              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-4"
+              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
               style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
@@ -116,7 +116,7 @@ export default function PortfolioPage() {
 
           {/* Información de la Universidad */}
           <div className="w-full lg:w-3/5 space-y-6">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tighter text-zinc-100 leading-tight">
+            <h2 className="text-xl md:text-2xl lg:text-3xl font-black tracking-tighter text-zinc-100 leading-tight">
               <span className="block">Universidad Nacional Experimental</span>
               <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>
             </h2>
@@ -186,7 +186,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* Proyectos */}
-        <section id="proyectos" className="space-y-12 py-24 border-t border-zinc-900/50">
+        <section id="proyectos" className="space-y-12 py-24">
           <div className="text-left">
             <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Proyectos Universitarios</h2>
             <div className="h-1 w-12 bg-primary mt-4 rounded-full" />
@@ -227,7 +227,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* Footer */}
-        <footer className="py-20 text-center border-t border-zinc-900/50">
+        <footer className="py-20 text-center">
           <div className="mx-auto max-w-2xl space-y-6">
             <p className="text-zinc-500 text-sm italic">
               "La tecnología al servicio de la nación."

@@ -195,69 +195,39 @@ export default function PortfolioPage() {
           </div>
         </motion.section>
 
-        {/* Sección Sobre Mí con Animación de Entrada */}
+        {/* Sección Presentación con Animación de Entrada */}
         <motion.section 
           {...fadeInUp}
           className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen"
         >
           <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
-              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 shadow-2xl overflow-hidden flex flex-col items-center justify-end p-6"
+              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 shadow-2xl overflow-hidden flex flex-col items-center justify-end"
               style={{ transform: 'rotateY(15deg) rotateX(5deg)' }}
             >
-              {/* Imagen a pantalla completa con filtro BN */}
               <Image 
                 src="/images/yo.jpg" 
                 alt="Jean Fuentes" 
                 fill 
                 unoptimized
-                className="object-cover grayscale transition-all duration-500"
+                className="object-cover transition-all duration-500"
               />
-              
-              {/* Overlay oscuro para legibilidad del texto */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
-              
-              <div className="relative z-10 text-center space-y-1">
-                <p className="text-primary font-bold tracking-widest text-[10px] uppercase">Perfil</p>
-                <p className="text-zinc-100 font-bold">Jean Fuentes</p>
-                <p className="text-zinc-300 text-xs italic">Ingeniería de Software</p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </div>
           </div>
 
-          <div className="w-full lg:w-1/2 space-y-8">
+          <div className="w-full lg:w-1/2 space-y-6">
             <div className="space-y-4">
-              <Badge variant="outline" className="border-primary/20 text-primary bg-primary/5 px-4 py-1">
-                Sobre mí
-              </Badge>
-              <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100">
-                Jean Fuentes
-              </h2>
-              <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
-                Soy un apasionado desarrollador en formación, enfocado en dominar las tecnologías 
-                más modernas del ecosistema web. Mi meta es transformar ideas en productos 
-                digitales funcionales.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="flex items-start gap-4">
-                <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
-                  <GraduationCap className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-zinc-200">Carrera</h4>
-                  <p className="text-sm text-zinc-500 italic">Ing. de Software</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800">
-                  <Code2 className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-zinc-200">Especialidad</h4>
-                  <p className="text-sm text-zinc-500 italic">Fullstack Developer</p>
-                </div>
+              <h3 className="text-primary font-bold tracking-widest text-xs uppercase">
+                Presentacion
+              </h3>
+              <div className="space-y-2">
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100">
+                  Jean Fuentes
+                </h2>
+                <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
+                  Soy Jean Fuentes, estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
+                </p>
               </div>
             </div>
           </div>

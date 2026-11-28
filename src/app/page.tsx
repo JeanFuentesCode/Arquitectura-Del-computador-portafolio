@@ -49,11 +49,9 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
-      {/* Navbar Minimalista */}
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-24 items-center justify-between px-6">
           <div className="flex items-center">
-            {/* Logo UNETI Grande */}
             <div className="relative h-24 w-64">
                <Image 
                 src="/images/uneti.png" 
@@ -92,10 +90,7 @@ export default function PortfolioPage() {
       </nav>
 
       <main className="container mx-auto px-6">
-        
-        {/* SECCIÓN 1: UNIVERSIDAD - Pantalla Completa */}
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen">
-          {/* Tarjeta Espejo UNETI */}
           <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-64">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
@@ -115,8 +110,7 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Información de la Universidad */}
-          <div className="w-full lg:w-3/5 space-y-6 -mt-[36rem]">
+          <div className="w-full lg:w-3/5 space-y-6 -mt-[28rem]">
             <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
               <span className="block">Universidad Nacional Experimental</span>
               <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>
@@ -124,9 +118,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* SECCIÓN 2: SOBRE MÍ */}
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen">
-          {/* Tarjeta Espejo Personal */}
           <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center"
@@ -147,7 +139,6 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Información Detallada */}
           <div className="w-full lg:w-1/2 space-y-8">
             <div className="space-y-4">
               <Badge variant="outline" className="border-primary/20 text-primary bg-primary/5 px-4 py-1">
@@ -186,7 +177,6 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Proyectos */}
         <section id="proyectos" className="space-y-12 py-24">
           <div className="text-left">
             <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Proyectos Universitarios</h2>
@@ -227,7 +217,6 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Footer */}
         <footer className="py-20 text-center">
           <div className="mx-auto max-w-2xl space-y-6">
             <p className="text-zinc-500 text-sm italic">

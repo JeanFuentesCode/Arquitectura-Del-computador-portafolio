@@ -52,7 +52,7 @@ export default function PortfolioPage() {
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-24 items-center justify-between px-6">
           <div className="flex items-center">
-            <div className="relative h-24 w-64">
+            <div className="relative h-20 w-56">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
@@ -112,7 +112,7 @@ export default function PortfolioPage() {
 
           <div className="w-full lg:w-4/5 space-y-6 -mt-[32rem]">
             <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
-              Universidad Nacional Experimental de las <span className="text-primary">Telecomunicaciones</span> e Informática
+              Universidad Nacional Experimental de las Telecomunicaciones e Informática
             </h2>
           </div>
         </section>
@@ -197,7 +197,7 @@ export default function PortfolioPage() {
                   <CardTitle className="text-xl text-zinc-100">{project.title}</CardTitle>
                   <CardDescription className="line-clamp-2 text-zinc-400">{project.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardHeader>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((t) => (
                       <Badge key={t} variant="secondary" className="bg-zinc-800 text-zinc-300 text-[10px] uppercase tracking-wider border-zinc-700">
@@ -205,7 +205,7 @@ export default function PortfolioPage() {
                       </Badge>
                     ))}
                   </div>
-                </CardContent>
+                </CardHeader>
                 <CardFooter className="border-t border-zinc-800/50 pt-4">
                   <Button variant="ghost" className="w-full gap-2 text-zinc-400 hover:bg-primary/10 hover:text-primary transition-all">
                     Ver Detalles <ExternalLink className="h-4 w-4" />

@@ -130,26 +130,39 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-xl">
-              <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
-                <Image 
-                  src="/images/alan.webp" 
-                  alt="Alan Turing" 
-                  fill 
-                  unoptimized
-                  className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-2xl">
+              <div className="space-y-3">
+                <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
+                  <Image 
+                    src="/images/alan.webp" 
+                    alt="Alan Turing" 
+                    fill 
+                    unoptimized
+                    className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                </div>
+                <div className="pl-1">
+                  <p className="text-zinc-100 font-bold tracking-tight">Alan Turing</p>
+                  <p className="text-zinc-500 text-sm font-medium italic">1912 - 1954</p>
+                </div>
               </div>
-              <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
-                <Image 
-                  src="/images/ada.jpg" 
-                  alt="Ada Lovelace" 
-                  fill 
-                  unoptimized
-                  className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              
+              <div className="space-y-3">
+                <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
+                  <Image 
+                    src="/images/ada.jpg" 
+                    alt="Ada Lovelace" 
+                    fill 
+                    unoptimized
+                    className="object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                </div>
+                <div className="pl-1">
+                  <p className="text-zinc-100 font-bold tracking-tight">Ada Lovelace</p>
+                  <p className="text-zinc-500 text-sm font-medium italic">1815 - 1852</p>
+                </div>
               </div>
             </div>
           </div>

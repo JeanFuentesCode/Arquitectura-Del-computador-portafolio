@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -59,6 +60,7 @@ export default function PortfolioPage() {
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
                 fill 
+                priority
                 unoptimized
                 className="object-contain object-left"
               />
@@ -92,10 +94,10 @@ export default function PortfolioPage() {
 
       <main className="container mx-auto px-6">
         
-        {/* SECCIÓN 1: UNIVERSIDAD */}
-        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 pt-12 pb-24 min-h-[50vh]">
-          {/* Tarjeta Espejo UNETI (Estática) */}
-          <div className="w-full max-w-sm lg:w-2/5 flex justify-center">
+        {/* SECCIÓN 1: UNIVERSIDAD - Pantalla Completa */}
+        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen">
+          {/* Tarjeta Espejo UNETI (Subida con margen negativo) */}
+          <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-32">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
               style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
@@ -114,9 +116,9 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Información de la Universidad */}
-          <div className="w-full lg:w-3/5 space-y-6">
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-black tracking-tighter text-zinc-100 leading-tight">
+          {/* Información de la Universidad (Subida con margen negativo) */}
+          <div className="w-full lg:w-3/5 space-y-6 -mt-32">
+            <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
               <span className="block">Universidad Nacional Experimental</span>
               <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>
             </h2>
@@ -124,8 +126,8 @@ export default function PortfolioPage() {
         </section>
 
         {/* SECCIÓN 2: SOBRE MÍ */}
-        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24">
-          {/* Tarjeta Espejo Personal (Estática) */}
+        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen">
+          {/* Tarjeta Espejo Personal */}
           <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center"

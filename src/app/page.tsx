@@ -173,7 +173,7 @@ export default function PortfolioPage() {
         {/* SECCIÓN 2: SOBRE MÍ */}
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 border-t border-zinc-900">
           {/* Tarjeta Espejo Personal */}
-          <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
+          <div className="w-full max-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
               className="relative w-64 h-96 rounded-2xl border border-zinc-700 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center"
               style={{ transform: 'rotateY(15deg) rotateX(5deg)' }}

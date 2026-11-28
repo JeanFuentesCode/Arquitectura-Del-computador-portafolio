@@ -8,9 +8,16 @@ import { Badge } from '@/components/ui/badge';
 import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function PortfolioPage() {
+  const { scrollYProgress } = useScroll();
+  
+  // Animaciones para la primera sección (desaparecer al bajar)
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
+  const heroY = useTransform(scrollYProgress, [0, 0.2], [0, -50]);
+
   const projects = [
     {
       title: "Sistema de Gestión Académica",
@@ -46,6 +53,13 @@ export default function PortfolioPage() {
         damping: 10
       }
     }
+  };
+
+  const fadeInUp = {
+    initial: { opacity: 0, y: 30 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: false, margin: "-100px" },
+    transition: { duration: 0.6, ease: "easeOut" }
   };
 
   return (
@@ -95,7 +109,11 @@ export default function PortfolioPage() {
       </nav>
 
       <main className="container mx-auto px-6">
-        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen">
+        {/* Sección Principal con Animación de Desaparición */}
+        <motion.section 
+          style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
+          className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen"
+        >
           <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-48">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
@@ -117,7 +135,7 @@ export default function PortfolioPage() {
 
           <div className="w-full lg:w-4/5 space-y-6 -mt-48">
             <div className="space-y-2">
-              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
+              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight whitespace-nowrap">
                 Universidad Nacional Experimental de las Telecomunicaciones e Informática
               </h2>
               <div className="space-y-0.5">
@@ -166,9 +184,13 @@ export default function PortfolioPage() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen">
+        {/* Sección Sobre Mí con Animación de Entrada */}
+        <motion.section 
+          {...fadeInUp}
+          className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen"
+        >
           <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center"
@@ -225,9 +247,14 @@ export default function PortfolioPage() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="proyectos" className="space-y-12 py-24">
+        {/* Sección de Proyectos con Animación de Entrada */}
+        <motion.section 
+          id="proyectos" 
+          {...fadeInUp}
+          className="space-y-12 py-24"
+        >
           <div className="text-left">
             <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Proyectos Universitarios</h2>
             <div className="h-1 w-12 bg-primary mt-4 rounded-full" />
@@ -265,7 +292,7 @@ export default function PortfolioPage() {
               </Card>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <footer className="py-20 text-center">
           <div className="mx-auto max-w-2xl space-y-6">

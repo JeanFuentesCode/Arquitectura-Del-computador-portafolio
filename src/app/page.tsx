@@ -96,7 +96,7 @@ export default function PortfolioPage() {
         
         {/* SECCIÓN 1: UNIVERSIDAD - Pantalla Completa */}
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen">
-          {/* Tarjeta Espejo UNETI (Subida significativamente con margen negativo) */}
+          {/* Tarjeta Espejo UNETI */}
           <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-64">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
@@ -117,7 +117,7 @@ export default function PortfolioPage() {
           </div>
 
           {/* Información de la Universidad - Subido significativamente */}
-          <div className="w-full lg:w-3/5 space-y-6 -mt-96">
+          <div className="w-full lg:w-3/5 space-y-6 -mt-[32rem]">
             <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
               <span className="block">Universidad Nacional Experimental</span>
               <span className="block">de las <span className="text-primary">Telecomunicaciones</span> e Informática</span>

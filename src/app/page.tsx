@@ -5,7 +5,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2 } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, GraduationCap, Code2 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -198,8 +198,14 @@ export default function PortfolioPage() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
               <div className="z-10 flex flex-col items-center gap-4">
-                <div className="h-24 w-24 rounded-full bg-zinc-800 border-2 border-primary/30 flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.2)]">
-                  <User className="h-12 w-12 text-primary" />
+                <div className="relative h-24 w-24 rounded-full bg-zinc-800 border-2 border-primary/30 overflow-hidden shadow-[0_0_30px_rgba(59,130,246,0.2)]">
+                  <Image 
+                    src="/images/yo.jpg" 
+                    alt="Jean Fuentes" 
+                    fill 
+                    unoptimized
+                    className="object-cover"
+                  />
                 </div>
                 <div className="text-center space-y-1">
                   <p className="text-primary font-bold tracking-widest text-xs uppercase">Perfil</p>

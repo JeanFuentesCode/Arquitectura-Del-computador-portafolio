@@ -2,6 +2,7 @@
 'use client';
 
 import * as React from 'react';
+import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +14,14 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 export default function PortfolioPage() {
   const { scrollYProgress } = useScroll();
   
+  // Efecto para mandar al inicio al recargar
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
   // Animaciones para la primera sección (desaparecer al bajar)
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
@@ -193,27 +202,26 @@ export default function PortfolioPage() {
         >
           <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
-              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center"
+              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 shadow-2xl overflow-hidden flex flex-col items-center justify-end p-6"
               style={{ transform: 'rotateY(15deg) rotateX(5deg)' }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
-              <div className="z-10 flex flex-col items-center gap-4">
-                <div className="relative h-24 w-24 rounded-full bg-zinc-800 border-2 border-primary/30 overflow-hidden shadow-[0_0_30px_rgba(59,130,246,0.2)]">
-                  <Image 
-                    src="/images/yo.jpg" 
-                    alt="Jean Fuentes" 
-                    fill 
-                    unoptimized
-                    className="object-cover"
-                  />
-                </div>
-                <div className="text-center space-y-1">
-                  <p className="text-primary font-bold tracking-widest text-xs uppercase">Perfil</p>
-                  <p className="text-zinc-100 font-bold">Jean Fuentes</p>
-                  <p className="text-zinc-400 text-xs italic">Ingeniería de Software</p>
-                </div>
+              {/* Imagen a pantalla completa con filtro BN */}
+              <Image 
+                src="/images/yo.jpg" 
+                alt="Jean Fuentes" 
+                fill 
+                unoptimized
+                className="object-cover grayscale transition-all duration-500"
+              />
+              
+              {/* Overlay oscuro para legibilidad del texto */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+              
+              <div className="relative z-10 text-center space-y-1">
+                <p className="text-primary font-bold tracking-widest text-[10px] uppercase">Perfil</p>
+                <p className="text-zinc-100 font-bold">Jean Fuentes</p>
+                <p className="text-zinc-300 text-xs italic">Ingeniería de Software</p>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none" />
             </div>
           </div>
 

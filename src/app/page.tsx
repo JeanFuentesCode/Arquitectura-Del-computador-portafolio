@@ -5,7 +5,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2, ChevronDown, MapPin, Calendar } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, User, GraduationCap, Code2, MapPin, Calendar } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -64,11 +64,11 @@ export default function PortfolioPage() {
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
                 fill 
+                unoptimized
                 className="object-contain p-1"
                 onError={(e) => {
-                  // Fallback if image doesn't exist yet
                   const target = e.target as any;
-                  target.src = "https://picsum.photos/seed/uneti/100/100";
+                  target.src = "https://picsum.photos/seed/uneti-logo/100/100";
                 }}
               />
             </div>
@@ -114,8 +114,9 @@ export default function PortfolioPage() {
                 <div className="relative h-32 w-32">
                    <Image 
                     src="/images/uneti.png" 
-                    alt="UNETI" 
+                    alt="UNETI Logo" 
                     fill 
+                    unoptimized
                     className="object-contain"
                     onError={(e) => {
                       const target = e.target as any;

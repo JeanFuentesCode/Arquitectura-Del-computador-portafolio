@@ -34,11 +34,6 @@ export default function PortfolioPage() {
     }
   ];
 
-  const skills = [
-    "React", "Next.js", "TypeScript", "Tailwind CSS", 
-    "Node.js", "Firebase", "Git", "Java", "Python"
-  ];
-
   const socialIconVariants = {
     hover: {
       scale: 1.2,
@@ -122,19 +117,16 @@ export default function PortfolioPage() {
           {/* Información de la Universidad */}
           <div className="w-full lg:w-1/2 space-y-6">
             <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-tight">
-              Universidad Nacional Experimental de las <span className="text-primary">Telecomunicaciones</span> e Informática
+              Universidad Nacional Experimental <br className="hidden md:block" />
+              de las <span className="text-primary">Telecomunicaciones</span> e Informática
             </h2>
-            <p className="text-xl text-zinc-400 leading-relaxed max-w-xl">
-              Institución líder en la formación de profesionales en el área de las TICS, 
-              enfocada en la soberanía tecnológica y el desarrollo de soluciones innovadoras.
-            </p>
           </div>
         </section>
 
         {/* SECCIÓN 2: SOBRE MÍ */}
         <section className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24">
           {/* Tarjeta Espejo Personal (Estática) */}
-          <div className="w-full max-sm lg:w-1/2 flex justify-center order-last lg:order-first">
+          <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
               className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center"
               style={{ transform: 'rotateY(15deg) rotateX(5deg)' }}

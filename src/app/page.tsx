@@ -5,10 +5,15 @@ import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export default function PortfolioPage() {
   const { scrollYProgress } = useScroll();
@@ -23,30 +28,6 @@ export default function PortfolioPage() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
   const heroY = useTransform(scrollYProgress, [0, 0.2], [0, -50]);
-
-  const projects = [
-    {
-      title: "Sistema de Gestión Académica",
-      description: "Desarrollado para la facultad, permite gestionar notas y asistencia en tiempo real.",
-      tech: ["Next.js", "Firebase", "Tailwind"],
-      image: PlaceHolderImages[0].imageUrl,
-      hint: PlaceHolderImages[0].imageHint
-    },
-    {
-      title: "App de Delivery Sostenible",
-      description: "Prototipo de aplicación móvil enfocado en rutas optimizadas para reducir huella de carbono.",
-      tech: ["React Native", "Genkit AI", "Postgres"],
-      image: PlaceHolderImages[1].imageUrl,
-      hint: PlaceHolderImages[1].imageHint
-    },
-    {
-      title: "Visualizador de Algoritmos",
-      description: "Herramienta interactiva para visualizar estructuras de datos y algoritmos de ordenamiento.",
-      tech: ["TypeScript", "Canvas API", "Vite"],
-      image: PlaceHolderImages[2].imageUrl,
-      hint: PlaceHolderImages[2].imageHint
-    }
-  ];
 
   const socialIconVariants = {
     hover: {
@@ -66,6 +47,21 @@ export default function PortfolioPage() {
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: false, margin: "-100px" },
     transition: { duration: 0.6, ease: "easeOut" }
+  };
+
+  const labActivity = {
+    id: "01",
+    title: "Fundamentos de programación e historia de la computación",
+    subtitle: "Conceptos básicos y referentes históricos",
+    date: "Noviembre de 2026",
+    questions: [
+      { q: "¿Qué es una información que nos permite escribir un programa para un computador?", a: "Lenguaje de programación." },
+      { q: "La estructura electrónica de los computadores se basa en el principio de:", a: "Álgebra booleana." },
+      { q: "¿Quién es considerado el padre de la ciencia de la computación?", a: "Alan Turing." },
+      { q: "¿Qué personaje histórico propuso el primer concepto de calculadora en 1822?", a: "Charles Babbage." },
+      { q: "¿Quién es considerada la madre de la programación?", a: "Ada Lovelace." }
+    ],
+    reflection: "Esta actividad me permitió reconocer la importancia de los lenguajes de programación y conocer algunos aportes históricos que dieron origen a la computación. Comprendí que la informática se ha desarrollado gracias al trabajo de distintas personas y que sus ideas siguen siendo fundamentales para la tecnología actual."
   };
 
   return (
@@ -139,11 +135,11 @@ export default function PortfolioPage() {
           </div>
 
           <div className="w-full lg:w-4/5 space-y-6 -mt-48">
-            <div className="space-y-2">
-              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight whitespace-nowrap">
+            <div className="space-y-2 text-center lg:text-left">
+              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
                 Universidad Nacional Experimental de las Telecomunicaciones e Informática
               </h2>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 <p className="text-lg text-zinc-400 font-medium">
                   Unidad: Arquitectura del Computador
                 </p>
@@ -153,7 +149,7 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-2xl mx-auto lg:mx-0">
               <div className="space-y-3">
                 <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
                   <Image 
@@ -211,13 +207,13 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="w-full lg:w-1/2 space-y-6">
+          <div className="w-full lg:w-1/2 space-y-8">
             <div className="space-y-4">
               <h3 className="text-primary font-bold tracking-widest text-xs uppercase">
                 Presentación
               </h3>
-              <div className="space-y-4">
-                <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-tight">
+              <div className="space-y-6">
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-tight">
                   Soy Jean Fuentes
                 </h2>
                 <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
@@ -229,47 +225,66 @@ export default function PortfolioPage() {
         </motion.section>
 
         <motion.section 
-          id="proyectos" 
+          id="actividades" 
           {...fadeInUp}
-          className="space-y-12 py-24"
+          className="space-y-12 py-24 max-w-4xl mx-auto"
         >
-          <div className="text-left">
-            <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Proyectos Universitarios</h2>
+          <div className="text-left space-y-2">
+            <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Mis actividades</h2>
+            <p className="text-zinc-500 text-sm">Prácticas realizadas y reflexiones individuales de cada aprendizaje.</p>
             <div className="h-1 w-12 bg-primary mt-4 rounded-full" />
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <Card key={index} className="overflow-hidden border-zinc-800 bg-zinc-900/40 transition-all hover:border-primary/50 hover:bg-zinc-900/60">
-                <div className="relative aspect-video w-full overflow-hidden">
-                  <Image 
-                    src={project.image} 
-                    alt={project.title} 
-                    fill 
-                    className="object-cover transition-transform duration-500 hover:scale-110"
-                    data-ai-hint={project.hint}
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle className="text-xl text-zinc-100">{project.title}</CardTitle>
-                  <CardDescription className="line-clamp-2 text-zinc-400">{project.description}</CardDescription>
-                </CardHeader>
-                <CardHeader>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
-                      <Badge key={t} variant="secondary" className="bg-zinc-800 text-zinc-300 text-[10px] uppercase tracking-wider border-zinc-700">
-                        {t}
-                      </Badge>
-                    ))}
+
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            <AccordionItem value="item-1" className="border-zinc-800 bg-zinc-900/40 rounded-xl px-6 overflow-hidden">
+              <AccordionTrigger className="hover:no-underline py-6">
+                <div className="flex items-center gap-4 text-left">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">
+                    {labActivity.id}
                   </div>
-                </CardHeader>
-                <CardFooter className="border-t border-zinc-800/50 pt-4">
-                  <Button variant="ghost" className="w-full gap-2 text-zinc-400 hover:bg-primary/10 hover:text-primary transition-all">
-                    Ver Detalles <ExternalLink className="h-4 w-4" />
-                  </Button>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
+                  <div>
+                    <p className="text-zinc-100 font-bold leading-tight">{labActivity.title}</p>
+                    <p className="text-zinc-500 text-xs mt-1">{labActivity.subtitle}</p>
+                  </div>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pt-2 pb-8 space-y-8">
+                <div className="flex items-center gap-2">
+                   <Badge variant="outline" className="border-primary/30 text-primary/70 text-[10px] uppercase tracking-widest bg-primary/5">
+                      {labActivity.date}
+                   </Badge>
+                </div>
+
+                <div className="space-y-6">
+                  {labActivity.questions.map((item, i) => (
+                    <div key={i} className="space-y-2">
+                      <p className="text-zinc-300 text-sm font-semibold flex gap-2">
+                        <span className="text-zinc-600">¿</span>
+                        {item.q.replace(/[¿?]/g, '')}
+                        <span className="text-zinc-600">?</span>
+                      </p>
+                      <div className="bg-zinc-800/30 rounded-lg p-4 border border-zinc-700/20 group hover:border-primary/30 transition-colors">
+                        <p className="text-zinc-400 text-sm">
+                          <span className="text-primary/60 font-bold mr-3 uppercase text-[10px] tracking-tighter">Respuesta:</span>
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="relative bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 mt-8 overflow-hidden">
+                  <div className="absolute top-0 left-0 w-1 h-full bg-primary/50" />
+                  <h4 className="text-primary font-bold text-[10px] mb-3 uppercase tracking-[0.2em]">
+                    Reflexión de aprendizaje individual
+                  </h4>
+                  <p className="text-zinc-400 text-sm leading-relaxed italic">
+                    "{labActivity.reflection}"
+                  </p>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </motion.section>
 
         <footer className="py-20 text-center">
@@ -286,3 +301,4 @@ export default function PortfolioPage() {
     </div>
   );
 }
+

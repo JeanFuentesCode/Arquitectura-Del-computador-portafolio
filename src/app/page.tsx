@@ -61,7 +61,7 @@ export default function PortfolioPage() {
       { q: "¿Qué personaje histórico propuso el primer concepto de calculadora en 1822?", a: "Charles Babbage." },
       { q: "¿Quién es considerada la madre de la programación?", a: "Ada Lovelace." }
     ],
-    reflection: "Esta actividad me permitió reconocer la importancia de los lenguajes de programación y conocer algunos aportes históricos que dieron origen a la computación. Comprendí que la informática se ha desarrollado gracias al trabajo de distintas personas y que sus ideas siguen siendo fundamentales para la tecnología actual."
+    reflection: "Esta práctica me permitió ver que detrás de cada programa y sistema moderno hay una cadena de evolución lógica e histórica. Desde los primeros conceptos de cálculo y programación hasta la lógica booleana que mueve el hardware, comprobar que esos fundamentos siguen vigentes demuestra que dominar lo básico es clave para entender y crear tecnología actual."
   };
 
   return (
@@ -301,4 +301,3 @@ export default function PortfolioPage() {
     </div>
   );
 }
-

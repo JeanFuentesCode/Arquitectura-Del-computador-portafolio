@@ -61,9 +61,9 @@ export default function PortfolioPage() {
       questions: [
         { q: "¿Qué es una información que nos permite escribir un programa para un computador?", a: "Lenguaje de programación." },
         { q: "La estructura electrónica de los computadores se basa en el principio de:", a: "Álgebra booleana." },
-        { q: "¿Quién es considerado el padre de la ciencia de la computación?", a: "Alan Turing." },
-        { q: "¿Qué personaje histórico propuso el primer concepto de calculadora en 1822?", a: "Charles Babbage." },
-        { q: "¿Quién es considerada la madre de la programación?", a: "Ada Lovelace." }
+        { q: "Quién es considerado el padre de la ciencia de la computación?", a: "Alan Turing." },
+        { q: "Qué personaje histórico propuso el primer concepto de calculadora en 1822?", a: "Charles Babbage." },
+        { q: "Quién es considerada la madre de la programación?", a: "Ada Lovelace." }
       ],
       reflection: "Esta práctica me permitió ver que detrás de cada programa y sistema moderno hay una cadena de evolución lógica e histórica. Desde los primeros conceptos de cálculo y programación hasta la lógica booleana que mueve el hardware, comprobar que esos fundamentos siguen vigentes demuestra que dominar lo básico es clave para entender y crear tecnología actual."
     },
@@ -73,11 +73,11 @@ export default function PortfolioPage() {
       subtitle: "Conceptos y características de los sistemas cuánticos",
       date: "Noviembre de 2026",
       questions: [
-        { q: "¿Se refiere a la unidad central de información en la computación cuántica?", a: "Qubits." },
+        { q: "Se refiere a la unidad central de información en la computación cuántica?", a: "Qubits." },
         { q: "Una característica única de los circuitos cuánticos es la capacidad de realizar operaciones irreversibles.", a: "Falso." },
         { q: "Esta propiedad de la física cuántica se conoce como 'acción fantasmal a distancia'.", a: "Entrelazamiento cuántico." },
-        { q: "Tipo de algoritmo cuya función principal es descomponer un número entero en sus factores primos, especialmente números grandes.", a: "Factorización." },
-        { q: "Los circuitos cuánticos están compuestos por compuertas cuánticas, que son análogas a las compuertas lógicas en la computación clásica.", a: "Verdadero." }
+        { q: "Tipo de algoritmo cuya función principal es descomponer un número entero en sus factores primos.", a: "Factorización." },
+        { q: "Los circuitos cuánticos están compuestos por compuertas cuánticas.", a: "Verdadero." }
       ],
       reflection: "Entender cómo opera un sistema cuántico implica dejar atrás varios supuestos del cómputo tradicional, algo que pude aterrizar al revisar qubits, entrelazamiento y compuertas cuánticas en esta práctica. Además, relacionar la reversibilidad de los circuitos con algoritmos de factorización permite ver por qué este campo resulta tan relevante para problemas de alto costo computacional."
     },
@@ -87,13 +87,13 @@ export default function PortfolioPage() {
       subtitle: "CPU, memoria y buses del sistema",
       date: "Noviembre de 2026",
       questions: [
-        { q: "¿Cuál de las siguientes opciones describe mejor la arquitectura del computador?", a: "El conjunto de principios y reglas que rigen el funcionamiento de un computador." },
-        { q: "¿Qué elementos forman parte de la CPU?", a: "Unidad de control, unidad aritmético-lógica y registros." },
-        { q: "La función principal de la memoria caché en un sistema informático es almacenar los programas y datos en ejecución.", a: "Falso." },
-        { q: "La unidad aritmético-lógica (ALU) de la CPU se encarga de realizar operaciones matemáticas y lógicas.", a: "Verdadero." },
-        { q: "El bus de datos transmite señales de control, mientras que el bus de control transfiere datos entre los componentes.", a: "Falso. El bus de datos transporta datos; el bus de control transporta señales de control." }
+        { q: "Cuál de las siguientes opciones describe mejor la arquitectura del computador?", a: "El conjunto de principios y reglas que rigen el funcionamiento de un computador." },
+        { q: "Qué elementos forman parte de la CPU?", a: "Unidad de control, unidad aritmético-lógica y registros." },
+        { q: "La función principal de la memoria caché es almacenar los programas y datos en ejecución.", a: "Falso." },
+        { q: "La unidad aritmético-lógica (ALU) se encarga de realizar operaciones matemáticas y lógicas.", a: "Verdadero." },
+        { q: "El bus de datos transmite señales de control.", a: "Falso." }
       ],
-      reflection: "Ver cómo se articulan la unidad de control, la ALU y los registros dentro de la CPU, junto con los buses y la memoria, permite aterrizar qué significa realmente la arquitectura de un computador. Esta actividad me sirvió para reforzar esos principios de funcionamiento y evitar confusiones comunes en el flujo de datos y señales de control."
+      reflection: "Ver cómo se articulan la unidad de control, la ALU y los registros dentro de la CPU, junto con los buses y la memoria, permite aterrizar qué significa realmente la arquitectura de un computador. Esta actividad me sirvió para reforzar esos principios de funcionamiento y evitar confusiones comunes en el flujo de datos."
     }
   ];
 
@@ -130,6 +130,7 @@ export default function PortfolioPage() {
         ))}
       </nav>
 
+      {/* Header / Navbar */}
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-20 items-center justify-between px-6">
           <div className="flex items-center">
@@ -165,6 +166,7 @@ export default function PortfolioPage() {
       </nav>
 
       <main className="container mx-auto px-4 md:px-6">
+        {/* Sección de Inicio */}
         <motion.section 
           id="inicio"
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
@@ -241,6 +243,7 @@ export default function PortfolioPage() {
           </div>
         </motion.section>
 
+        {/* Sección de Presentación */}
         <motion.section 
           id="presentacion"
           {...fadeInUp}
@@ -267,7 +270,7 @@ export default function PortfolioPage() {
                 <h3 className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase">
                   Presentación
                 </h3>
-                <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-none">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-zinc-100 leading-none">
                   Soy Jean Fuentes
                 </h2>
               </div>
@@ -278,6 +281,7 @@ export default function PortfolioPage() {
           </div>
         </motion.section>
 
+        {/* Sección de Actividades */}
         <motion.section 
           id="actividades" 
           {...fadeInUp}
@@ -345,6 +349,7 @@ export default function PortfolioPage() {
           </div>
         </motion.section>
 
+        {/* Sección de Cierre / Aprendizaje */}
         <motion.section 
           id="aprendizaje"
           {...fadeInUp}

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Github, Linkedin } from 'lucide-react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 export default function PortfolioPage() {
@@ -18,7 +18,7 @@ export default function PortfolioPage() {
     window.scrollTo(0, 0);
 
     const handleScroll = () => {
-      const sections = ['inicio', 'presentacion', 'actividades'];
+      const sections = ['inicio', 'presentacion', 'actividades', 'aprendizaje'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -108,7 +108,7 @@ export default function PortfolioPage() {
     <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
       {/* Navegación por puntos lateral */}
       <nav className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-6">
-        {['inicio', 'presentacion', 'actividades'].map((section) => (
+        {['inicio', 'presentacion', 'actividades', 'aprendizaje'].map((section) => (
           <button
             key={section}
             onClick={() => scrollTo(section)}
@@ -124,7 +124,7 @@ export default function PortfolioPage() {
               "absolute left-6 text-[10px] uppercase tracking-[0.2em] font-bold transition-opacity duration-300 pointer-events-none opacity-0 group-hover:opacity-100",
               activeSection === section ? "text-primary" : "text-zinc-500"
             )}>
-              {section}
+              {section === 'aprendizaje' ? 'Lo que aprendí' : section}
             </span>
           </button>
         ))}
@@ -343,6 +343,31 @@ export default function PortfolioPage() {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </motion.section>
+
+        <motion.section 
+          id="aprendizaje"
+          {...fadeInUp}
+          className="py-24 max-w-4xl mx-auto space-y-12"
+        >
+          <div className="space-y-4">
+            <h3 className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase">Para finalizar</h3>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100">Lo que aprendí</h2>
+            <p className="text-zinc-500 text-lg font-light">Valoración personal de los aprendizajes alcanzados durante la sesión.</p>
+          </div>
+
+          <div className="relative p-1 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-zinc-800/40 to-transparent">
+            <div className="bg-zinc-900/90 backdrop-blur-xl p-10 md:p-14 rounded-[2.4rem] border border-zinc-800/50 shadow-2xl">
+              <p className="text-zinc-300 text-lg md:text-xl leading-relaxed font-light italic">
+                "Recorrer desde las bases históricas y lógicas de la computación hasta los principios cuánticos y la arquitectura del hardware deja claro que todo está conectado en un mismo sistema. Esta sesión me sirvió para ordenar ideas, notar dónde convenía revisar con más calma ciertos conceptos y consolidar una visión más completa para seguir avanzando en informática."
+              </p>
+              <div className="mt-10 flex items-center gap-4">
+                <div className="h-px flex-1 bg-zinc-800" />
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                <div className="h-px flex-1 bg-zinc-800" />
+              </div>
+            </div>
           </div>
         </motion.section>
 

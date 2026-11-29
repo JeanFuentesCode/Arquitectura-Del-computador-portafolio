@@ -221,9 +221,9 @@ export default function PortfolioPage() {
               <h3 className="text-primary font-bold tracking-widest text-xs uppercase">
                 Presentación
               </h3>
-              <div className="flex flex-col xl:flex-row gap-8 items-start">
-                <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-zinc-100 leading-[0.85] shrink-0">
-                  Jean <br/> Fuentes
+              <div className="space-y-4">
+                <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-zinc-100 leading-tight">
+                  Jean Fuentes
                 </h2>
                 <div className="relative">
                   <p className="text-lg text-zinc-400 leading-relaxed max-w-xl first-letter:text-6xl first-letter:font-black first-letter:text-white first-letter:mr-3 first-letter:float-left pt-2">

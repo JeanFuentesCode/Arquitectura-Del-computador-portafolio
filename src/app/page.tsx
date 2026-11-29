@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -6,7 +5,7 @@ import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, ExternalLink, GraduationCap, Code2 } from 'lucide-react';
+import { Github, Linkedin, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -14,7 +13,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 export default function PortfolioPage() {
   const { scrollYProgress } = useScroll();
   
-  // Efecto para mandar al inicio al recargar
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
@@ -22,7 +20,6 @@ export default function PortfolioPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  // Animaciones para la primera sección (desaparecer al bajar)
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
   const heroY = useTransform(scrollYProgress, [0, 0.2], [0, -50]);
@@ -118,7 +115,6 @@ export default function PortfolioPage() {
       </nav>
 
       <main className="container mx-auto px-6">
-        {/* Sección Principal con Animación de Desaparición */}
         <motion.section 
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
           className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen"
@@ -195,7 +191,6 @@ export default function PortfolioPage() {
           </div>
         </motion.section>
 
-        {/* Sección Presentación con Animación de Entrada */}
         <motion.section 
           {...fadeInUp}
           className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen"
@@ -222,20 +217,17 @@ export default function PortfolioPage() {
                 Presentación
               </h3>
               <div className="space-y-4">
-                <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-zinc-100 leading-tight">
-                  Jean Fuentes
+                <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-tight">
+                  Soy Jean Fuentes
                 </h2>
-                <div className="relative">
-                  <p className="text-lg text-zinc-400 leading-relaxed max-w-xl first-letter:text-6xl first-letter:font-black first-letter:text-white first-letter:mr-3 first-letter:float-left pt-2">
-                    estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
-                  </p>
-                </div>
+                <p className="text-lg text-zinc-400 leading-relaxed max-w-xl">
+                  estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
+                </p>
               </div>
             </div>
           </div>
         </motion.section>
 
-        {/* Sección de Proyectos con Animación de Entrada */}
         <motion.section 
           id="proyectos" 
           {...fadeInUp}

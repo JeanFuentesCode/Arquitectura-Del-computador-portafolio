@@ -1,21 +1,37 @@
 'use client';
 
 import * as React from 'react';
-import { useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Github, Linkedin, FileText, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Github, Linkedin } from 'lucide-react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 export default function PortfolioPage() {
   const { scrollYProgress } = useScroll();
+  const [activeSection, setActiveSection] = useState('inicio');
   
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
+
+    const handleScroll = () => {
+      const sections = ['inicio', 'presentacion', 'actividades'];
+      const current = sections.find(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top >= -300 && rect.top <= 300;
+        }
+        return false;
+      });
+      if (current) setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
@@ -24,14 +40,8 @@ export default function PortfolioPage() {
 
   const socialIconVariants = {
     hover: {
-      scale: 1.2,
-      rotateY: 15,
-      rotateX: -15,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 10
-      }
+      scale: 1.1,
+      transition: { type: "spring", stiffness: 400, damping: 10 }
     }
   };
 
@@ -70,11 +80,56 @@ export default function PortfolioPage() {
         { q: "Los circuitos cuánticos están compuestos por compuertas cuánticas, que son análogas a las compuertas lógicas en la computación clásica.", a: "Verdadero." }
       ],
       reflection: "Entender cómo opera un sistema cuántico implica dejar atrás varios supuestos del cómputo tradicional, algo que pude aterrizar al revisar qubits, entrelazamiento y compuertas cuánticas en esta práctica. Además, relacionar la reversibilidad de los circuitos con algoritmos de factorización permite ver por qué este campo resulta tan relevante para problemas de alto costo computacional."
+    },
+    {
+      id: "03",
+      title: "Fundamentos de la Arquitectura del Computador",
+      subtitle: "CPU, memoria y buses del sistema",
+      date: "Noviembre de 2026",
+      questions: [
+        { q: "¿Cuál de las siguientes opciones describe mejor la arquitectura del computador?", a: "El conjunto de principios y reglas que rigen el funcionamiento de un computador." },
+        { q: "¿Qué elementos forman parte de la CPU?", a: "Unidad de control, unidad aritmético-lógica y registros." },
+        { q: "La función principal de la memoria caché en un sistema informático es almacenar los programas y datos en ejecución.", a: "Falso." },
+        { q: "La unidad aritmético-lógica (ALU) de la CPU se encarga de realizar operaciones matemáticas y lógicas.", a: "Verdadero." },
+        { q: "El bus de datos transmite señales de control, mientras que el bus de control transfiere datos entre los componentes.", a: "Falso. El bus de datos transporta datos; el bus de control transporta señales de control." }
+      ],
+      reflection: "Ver cómo se articulan la unidad de control, la ALU y los registros dentro de la CPU, junto con los buses y la memoria, permite aterrizar qué significa realmente la arquitectura de un computador. Esta actividad me sirvió para reforzar esos principios de funcionamiento y evitar confusiones comunes en el flujo de datos y señales de control."
     }
   ];
 
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
+      {/* Navegación por puntos lateral */}
+      <nav className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-6">
+        {['inicio', 'presentacion', 'actividades'].map((section) => (
+          <button
+            key={section}
+            onClick={() => scrollTo(section)}
+            className="group relative flex items-center"
+          >
+            <div className={cn(
+              "h-3 w-3 rounded-full border-2 transition-all duration-300",
+              activeSection === section 
+                ? "bg-primary border-primary scale-125" 
+                : "bg-transparent border-zinc-700 group-hover:border-zinc-500"
+            )} />
+            <span className={cn(
+              "absolute left-6 text-[10px] uppercase tracking-[0.2em] font-bold transition-opacity duration-300 pointer-events-none opacity-0 group-hover:opacity-100",
+              activeSection === section ? "text-primary" : "text-zinc-500"
+            )}>
+              {section}
+            </span>
+          </button>
+        ))}
+      </nav>
+
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-20 items-center justify-between px-6">
           <div className="flex items-center">
@@ -91,36 +146,27 @@ export default function PortfolioPage() {
           </div>
 
           <div className="flex items-center gap-6">
-            <motion.a 
-              href="https://github.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-zinc-400 hover:text-white transition-colors"
+            <motion.div 
+              className="text-zinc-400 p-2 rounded-full cursor-default"
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <div className="p-2 rounded-full hover:bg-zinc-900">
-                <Github className="h-5 w-5" />
-              </div>
-            </motion.a>
-            <motion.a 
-              href="https://linkedin.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-zinc-400 hover:text-white transition-colors"
+              <Github className="h-5 w-5" />
+            </motion.div>
+            <motion.div 
+              className="text-zinc-400 p-2 rounded-full cursor-default"
               variants={socialIconVariants}
               whileHover="hover"
             >
-              <div className="p-2 rounded-full hover:bg-zinc-900">
-                <Linkedin className="h-5 w-5" />
-              </div>
-            </motion.a>
+              <Linkedin className="h-5 w-5" />
+            </motion.div>
           </div>
         </div>
       </nav>
 
       <main className="container mx-auto px-6">
         <motion.section 
+          id="inicio"
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
           className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen"
         >
@@ -197,6 +243,7 @@ export default function PortfolioPage() {
         </motion.section>
 
         <motion.section 
+          id="presentacion"
           {...fadeInUp}
           className="flex flex-col lg:flex-row items-center justify-center gap-12 py-24 min-h-screen"
         >
@@ -209,9 +256,9 @@ export default function PortfolioPage() {
                 alt="Jean Fuentes" 
                 fill 
                 unoptimized
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </div>
           </div>
 
@@ -221,23 +268,13 @@ export default function PortfolioPage() {
                 <h3 className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase">
                   Presentación
                 </h3>
-                <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-zinc-100 leading-none">
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-none">
                   Soy Jean Fuentes
                 </h2>
               </div>
-              <p className="text-xl text-zinc-400 leading-relaxed max-w-xl font-light">
+              <p className="text-lg text-zinc-400 leading-relaxed max-w-xl font-light">
                 Estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
               </p>
-              <div className="flex gap-4">
-                <Button variant="outline" className="rounded-full border-zinc-800 hover:bg-zinc-900 text-xs px-6">
-                  <FileText className="mr-2 h-4 w-4" />
-                  Descargar CV
-                </Button>
-                <Button variant="default" className="rounded-full text-xs px-6">
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  Hablemos
-                </Button>
-              </div>
             </div>
           </div>
         </motion.section>

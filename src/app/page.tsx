@@ -222,7 +222,7 @@ export default function PortfolioPage() {
                 Presentación
               </h3>
               <div className="flex flex-col xl:flex-row gap-8 items-start">
-                <h2 className="text-6xl md:text-8xl font-black tracking-tighter text-zinc-100 leading-[0.85] shrink-0">
+                <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-zinc-100 leading-[0.85] shrink-0">
                   Jean <br/> Fuentes
                 </h2>
                 <div className="relative">

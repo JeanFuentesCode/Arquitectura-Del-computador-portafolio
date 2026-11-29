@@ -105,7 +105,7 @@ export default function PortfolioPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-foreground selection:bg-primary/20">
+    <div className="min-h-screen bg-black text-foreground selection:bg-primary/20 overflow-x-hidden">
       {/* Navegación por puntos lateral */}
       <nav className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-6">
         {['inicio', 'presentacion', 'actividades', 'aprendizaje'].map((section) => (
@@ -133,7 +133,7 @@ export default function PortfolioPage() {
       <nav className="sticky top-0 z-50 w-full bg-black/80 backdrop-blur-md">
         <div className="container mx-auto flex h-20 items-center justify-between px-6">
           <div className="flex items-center">
-            <div className="relative h-20 w-48">
+            <div className="relative h-12 w-32 md:h-20 md:w-48">
                <Image 
                 src="/images/uneti.png" 
                 alt="Logo UNETI" 
@@ -145,7 +145,7 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 md:gap-6">
             <motion.div 
               className="text-zinc-400 p-2 rounded-full cursor-default"
               variants={socialIconVariants}
@@ -164,16 +164,16 @@ export default function PortfolioPage() {
         </div>
       </nav>
 
-      <main className="container mx-auto px-6">
+      <main className="container mx-auto px-4 md:px-6">
         <motion.section 
           id="inicio"
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
-          className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-screen"
+          className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 min-h-screen py-12"
         >
-          <div className="w-full max-w-sm lg:w-2/5 flex justify-center -mt-48">
+          <div className="w-full max-w-sm lg:w-2/5 flex justify-center order-first lg:order-none">
             <div
-              className="relative w-72 h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
-              style={{ transform: 'rotateY(-15deg) rotateX(5deg)' }}
+              className="relative w-64 h-80 md:w-72 md:h-96 rounded-2xl border border-zinc-700/50 bg-zinc-900/40 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-8"
+              style={{ transform: 'rotateY(-10deg) rotateX(5deg)' }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
               <div className="relative w-full h-full">
@@ -185,26 +185,25 @@ export default function PortfolioPage() {
                   className="object-contain"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none" />
             </div>
           </div>
 
-          <div className="w-full lg:w-3/5 space-y-6 -mt-48">
-            <div className="space-y-2 text-center lg:text-left">
-              <h2 className="text-xl md:text-2xl font-black tracking-tighter text-zinc-100 leading-tight">
+          <div className="w-full lg:w-3/5 space-y-6 text-center lg:text-left">
+            <div className="space-y-4">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tighter text-zinc-100 leading-tight">
                 Universidad Nacional Experimental de las Telecomunicaciones e Informática
               </h2>
               <div className="space-y-1">
-                <p className="text-lg text-zinc-400 font-medium">
+                <p className="text-base md:text-lg text-zinc-400 font-medium">
                   Unidad: Arquitectura del Computador
                 </p>
-                <p className="text-lg text-zinc-500 font-medium">
+                <p className="text-base md:text-lg text-zinc-500 font-medium">
                   Sección 13B
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-2xl mx-auto lg:mx-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto lg:mx-0">
               <div className="space-y-4">
                 <div className="relative aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/40 group">
                   <Image 
@@ -249,7 +248,7 @@ export default function PortfolioPage() {
         >
           <div className="w-full max-w-sm lg:w-1/2 flex justify-center order-last lg:order-first">
             <div
-              className="relative w-80 h-[450px] rounded-3xl border border-zinc-800 bg-zinc-900/40 shadow-2xl overflow-hidden group"
+              className="relative w-72 h-96 md:w-80 md:h-[450px] rounded-3xl border border-zinc-800 bg-zinc-900/40 shadow-2xl overflow-hidden group"
             >
               <Image 
                 src="/images/yo.jpg" 
@@ -268,11 +267,11 @@ export default function PortfolioPage() {
                 <h3 className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase">
                   Presentación
                 </h3>
-                <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-none">
+                <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-100 leading-none">
                   Soy Jean Fuentes
                 </h2>
               </div>
-              <p className="text-lg text-zinc-400 leading-relaxed max-w-xl font-light">
+              <p className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-xl font-light">
                 Estudiante de Informática en la Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI). Me interesa el Desarrollo de Software moderno, rápido y escalable, el nuevo alcance de la IA y las nuevas tendencias digitales.
               </p>
             </div>
@@ -289,39 +288,39 @@ export default function PortfolioPage() {
               <div className="h-px w-8 bg-primary/50" />
               <h3 className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase">Bitácora</h3>
             </div>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-zinc-100">Mis actividades</h2>
-            <p className="text-zinc-500 text-lg max-w-2xl font-light">Exploración académica y reflexiones técnicas sobre la evolución de la computación.</p>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-zinc-100">Mis actividades</h2>
+            <p className="text-zinc-500 text-base md:text-lg max-w-2xl font-light">Exploración académica y reflexiones técnicas sobre la evolución de la computación.</p>
           </div>
 
-          <div className="relative space-y-32 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/50 before:via-zinc-800 before:to-transparent">
+          <div className="relative space-y-20 md:space-y-32 before:absolute before:inset-0 before:ml-5 md:before:mx-auto before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/50 before:via-zinc-800 before:to-transparent">
             {activities.map((activity, index) => (
               <motion.div 
                 key={activity.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
+                className="relative flex flex-col md:flex-row items-start md:items-center justify-between md:odd:flex-row-reverse group"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-zinc-950 text-primary shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-zinc-950 text-primary shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 ml-0 md:ml-0 mb-6 md:mb-0">
                   <span className="text-xs font-bold">{activity.id}</span>
                 </div>
 
-                <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 md:p-0">
-                  <div className="bg-zinc-900/40 border border-zinc-800 p-8 rounded-[2rem] space-y-8 transition-all duration-500 hover:border-primary/30 hover:bg-zinc-900/60 shadow-2xl">
+                <div className="w-full md:w-[calc(50%-2.5rem)]">
+                  <div className="bg-zinc-900/40 border border-zinc-800 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] space-y-6 md:space-y-8 transition-all duration-500 hover:border-primary/30 hover:bg-zinc-900/60 shadow-2xl">
                     <div className="space-y-2">
                       <time className="text-primary font-bold text-[10px] uppercase tracking-widest">{activity.date}</time>
-                      <h4 className="text-2xl font-bold text-zinc-100 leading-tight">{activity.title}</h4>
+                      <h4 className="text-xl md:text-2xl font-bold text-zinc-100 leading-tight">{activity.title}</h4>
                       <p className="text-zinc-500 text-sm italic">{activity.subtitle}</p>
                     </div>
 
-                    <div className="space-y-6">
+                    <div className="space-y-4 md:space-y-6">
                       {activity.questions.map((item, i) => (
                         <div key={i} className="space-y-2 group/q">
                           <p className="text-zinc-300 text-sm font-semibold flex gap-2">
                             <span className="text-primary opacity-50">#</span>
                             {item.q}
                           </p>
-                          <div className="pl-5 border-l border-zinc-800 group-hover/q:border-primary/30 transition-colors">
+                          <div className="pl-4 md:pl-5 border-l border-zinc-800 group-hover/q:border-primary/30 transition-colors">
                             <p className="text-zinc-500 text-sm">
                               {item.a}
                             </p>
@@ -330,12 +329,12 @@ export default function PortfolioPage() {
                       ))}
                     </div>
 
-                    <div className="relative bg-black/40 border border-zinc-800/50 rounded-2xl p-6 overflow-hidden">
+                    <div className="relative bg-black/40 border border-zinc-800/50 rounded-2xl p-4 md:p-6 overflow-hidden">
                       <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-                      <h5 className="text-zinc-100 font-bold text-[9px] mb-3 uppercase tracking-widest opacity-50">
+                      <h5 className="text-zinc-100 font-bold text-[9px] mb-2 md:mb-3 uppercase tracking-widest opacity-50">
                         Reflexión individual
                       </h5>
-                      <p className="text-zinc-400 text-sm leading-relaxed italic font-serif">
+                      <p className="text-zinc-400 text-xs md:text-sm leading-relaxed italic font-serif">
                         "{activity.reflection}"
                       </p>
                     </div>
@@ -351,18 +350,18 @@ export default function PortfolioPage() {
           {...fadeInUp}
           className="py-24 max-w-4xl mx-auto space-y-12"
         >
-          <div className="space-y-4">
+          <div className="space-y-4 text-center md:text-left">
             <h3 className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase">Para finalizar</h3>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100">Lo que aprendí</h2>
-            <p className="text-zinc-500 text-lg font-light">Valoración personal de los aprendizajes alcanzados durante la sesión.</p>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-zinc-100">Lo que aprendí</h2>
+            <p className="text-zinc-500 text-base md:text-lg font-light">Valoración personal de los aprendizajes alcanzados durante la sesión.</p>
           </div>
 
-          <div className="relative p-1 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-zinc-800/40 to-transparent">
-            <div className="bg-zinc-900/90 backdrop-blur-xl p-10 md:p-14 rounded-[2.4rem] border border-zinc-800/50 shadow-2xl">
-              <p className="text-zinc-300 text-lg md:text-xl leading-relaxed font-light italic">
+          <div className="relative p-1 rounded-[1.5rem] md:rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-zinc-800/40 to-transparent">
+            <div className="bg-zinc-900/90 backdrop-blur-xl p-6 md:p-14 rounded-[1.4rem] md:rounded-[2.4rem] border border-zinc-800/50 shadow-2xl">
+              <p className="text-zinc-300 text-base md:text-xl leading-relaxed font-light italic">
                 "Recorrer desde las bases históricas y lógicas de la computación hasta los principios cuánticos y la arquitectura del hardware deja claro que todo está conectado en un mismo sistema. Esta sesión me sirvió para ordenar ideas, notar dónde convenía revisar con más calma ciertos conceptos y consolidar una visión más completa para seguir avanzando en informática."
               </p>
-              <div className="mt-10 flex items-center gap-4">
+              <div className="mt-8 md:mt-10 flex items-center gap-4">
                 <div className="h-px flex-1 bg-zinc-800" />
                 <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
                 <div className="h-px flex-1 bg-zinc-800" />
@@ -370,27 +369,8 @@ export default function PortfolioPage() {
             </div>
           </div>
         </motion.section>
-
-        <footer className="py-24 border-t border-zinc-900">
-          <div className="flex flex-col items-center gap-8 text-center">
-             <div className="relative h-12 w-32 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all">
-               <Image 
-                src="/images/uneti.png" 
-                alt="Logo UNETI" 
-                fill 
-                unoptimized
-                className="object-contain"
-              />
-            </div>
-            <p className="text-zinc-500 text-sm italic max-w-md">
-              "La tecnología al servicio de la nación."
-            </p>
-            <div className="space-y-2">
-              <p className="text-xs text-zinc-600 uppercase tracking-[0.2em]">© {new Date().getFullYear()} Jean Fuentes</p>
-              <p className="text-[10px] text-zinc-700 uppercase tracking-widest">Desarrollado con Next.js & React</p>
-            </div>
-          </div>
-        </footer>
+        
+        <div className="h-24"></div>
       </main>
     </div>
   );

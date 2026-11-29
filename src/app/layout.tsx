@@ -3,8 +3,11 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Mi Nueva Web',
-  description: 'Creado con React y Next.js',
+  title: 'Portafolio Jean Fuentes',
+  description: 'Portafolio académico de Jean Fuentes - Arquitectura del Computador',
+  icons: {
+    icon: '/images/uneti.png',
+  },
 };
 
 export default function RootLayout({
